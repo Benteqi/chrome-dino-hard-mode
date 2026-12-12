@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cts8tsv8t6pxr"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uiyn6"]
+friction = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3dk36"]
+size = Vector2(120, 400)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1725810831]
+physics_material_override = SubResource("PhysicsMaterial_uiyn6")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=567480733]
+shape = SubResource("RectangleShape2D_3dk36")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1182744420]
+offset_left = -60.0
+offset_top = -200.0
+offset_right = 60.0
+offset_bottom = -160.0
+metadata/_edit_use_anchors_ = true
