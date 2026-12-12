@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c1xgtglmanl56" path="res://scripts/camera.gd" id="2_yqjtg"]
 [ext_resource type="Script" uid="uid://cbsbl2obvy501" path="res://scripts/world_manager.gd" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cts8tsv8t6pxr" path="res://scenes/tile.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://c0ijf34jjjltx" path="res://scenes/enemies/cactus_normal.tscn" id="5_iywne"]
 
 [node name="Node2D" type="Node2D" unique_id=968316157]
 
@@ -17,7 +18,7 @@ size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
 [node name="Player" parent="SubViewportContainer/SubViewport" unique_id=910164223 instance=ExtResource("1_uwrxv")]
-position = Vector2(970, 447)
+position = Vector2(200, 680)
 gravity = 3000
 jump_force = 1000
 
@@ -31,3 +32,4 @@ position = Vector2(0, 680)
 script = ExtResource("3_lnu2h")
 tile_scene = ExtResource("4_lbhrr")
 camera = NodePath("../Camera2D")
+cactus_scene_list = Array[PackedScene]([ExtResource("5_iywne")])
