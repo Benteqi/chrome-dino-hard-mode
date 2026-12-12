@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="chrome dino:hard-mode"
+config/name="Chrome Dino: Hard Mode"
 run/main_scene="uid://c7x465bygy123"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
