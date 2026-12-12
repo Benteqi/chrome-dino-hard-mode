@@ -2,11 +2,10 @@ extends CharacterBody2D
 
 @export var gravity := 100
 @export var jump_force := 50
-@export var speed := 300
 
 
 func _ready():
-	velocity.x = speed
+	velocity.x = Globals.game_speed
 	
 
 
