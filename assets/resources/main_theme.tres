@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://c5snolpnxc6u2"]
+
+[ext_resource type="FontFile" uid="uid://cs7ixq3mqi3u6" path="res://assets/resources/font.ttf" id="1_xgdp2"]
+
+[resource]
+Label/fonts/font = ExtResource("1_xgdp2")

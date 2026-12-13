@@ -9,8 +9,16 @@ class_name Player
 @onready var ducking_sprite := $"SpriteDucking"
 @onready var normal_sprite := $"SpriteNormal"
 
+var health := 5
+var damaged := false
+
+func undamage():
+	await get_tree().create_timer(0.5).timeout
+	damaged = false
+
 func _ready():
 	velocity.x = Globals.game_speed
+	SignalBus.connect("speed_up", speed_up)
 	
 func toggle_duck(ducking : bool):
 	ducking_collider.disabled = !ducking;
@@ -41,9 +49,20 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func die():
-	Globals.game_speed = 0
-	velocity = Vector2.ZERO
-	Globals.player_alive = false
-	normal_sprite.pause()
-	ducking_sprite.pause()
-	print("Died!")
+	if damaged:
+		return
+	health -= 1
+	if health <= 0: 
+		Globals.game_speed = 0
+		velocity = Vector2.ZERO
+		Globals.player_alive = false
+		normal_sprite.pause()
+		ducking_sprite.pause()
+		SignalBus.emit_signal("player_died")
+	else:
+		damaged = true;
+		undamage()
+	SignalBus.emit_signal("player_damaged")
+
+func speed_up(new_speed):
+	velocity.x = new_speed

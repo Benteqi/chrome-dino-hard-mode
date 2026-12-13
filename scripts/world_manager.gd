@@ -5,6 +5,9 @@ extends Node2D
 @export var cactus_scene_list : Array[PackedScene]
 @export var bird_scene_list : Array[PackedScene]
 
+@onready var initial_speed := Globals.game_speed
+var speed_up_counter := 0
+
 var tile_count := 0
 var tiles : Array[Node2D] = []
 
@@ -34,9 +37,19 @@ func _ready():
 	for i in range(18):
 		spawn_tile()
 		
-func _process(_delta : float):
+func _process(delta : float):
 	if camera.position.x + Globals.screen_size.x / 2 > Globals.screen_size.x / 16 * tile_count:
 		spawn_tile()
 	if tiles[0].position.x < camera.position.x - Globals.screen_size.x * 0.6:
 		tiles[0].queue_free()
 		tiles.pop_front()
+	@warning_ignore("narrowing_conversion")
+	speed_up_counter += Globals.game_speed * delta
+	if speed_up_counter > 2000:
+		speed_up_counter = 0
+		speed_up()
+
+func speed_up():
+	@warning_ignore("narrowing_conversion")
+	Globals.game_speed += initial_speed * 0.25
+	SignalBus.emit_signal("speed_up", Globals.game_speed)
