@@ -55,6 +55,8 @@ func _process(delta : float):
 		speed_up()
 
 func speed_up():
+	if Globals.game_speed >= initial_speed * 5.5:
+		return
 	@warning_ignore("narrowing_conversion")
 	Globals.game_speed += initial_speed * 0.25
 	SignalBus.emit_signal("speed_up", Globals.game_speed)
