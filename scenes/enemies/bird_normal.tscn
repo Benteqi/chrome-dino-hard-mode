@@ -1,17 +1,30 @@
 [gd_scene format=3 uid="uid://b4nwdh8x2n8el"]
 
 [ext_resource type="Script" uid="uid://sxuhiuup6u64" path="res://scripts/enemies/bird_normal.gd" id="1_jh8jc"]
-[ext_resource type="Shape2D" uid="uid://d2kde771lyru8" path="res://assets/resources/bird_collider.tres" id="2_51csw"]
+[ext_resource type="Texture2D" uid="uid://b3xjcu2pjcfrq" path="res://assets/sprites/bird_0.tres" id="2_0xbf3"]
+[ext_resource type="Texture2D" uid="uid://bh2yygelmqeoc" path="res://assets/sprites/bird_1.tres" id="3_jews5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_etcwx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0xbf3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jews5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
 
 [node name="BirdNormal" type="Area2D" unique_id=1371243934]
 collision_layer = 8
 script = ExtResource("1_jh8jc")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=767231128]
-shape = ExtResource("2_51csw")
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1610666033]
+sprite_frames = SubResource("SpriteFrames_etcwx")
+autoplay = "default"
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=268136877]
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1442625411]
+polygon = PackedVector2Array(-5, -9, -31, 7, -31, 8, -4, 8, -3, 11, 20, 11, 20, 3, -3, 3, -7, 5, -7, -3, -5, -3, -4, -9)
