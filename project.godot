@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SignalBus="*uid://blocnetlmaaku"
+AudioManager="*uid://ccqvb557en0sx"
 
 [display]
 
