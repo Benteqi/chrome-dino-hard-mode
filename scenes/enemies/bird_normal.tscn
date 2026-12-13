@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b4nwdh8x2n8el"]
+
+[ext_resource type="Script" uid="uid://sxuhiuup6u64" path="res://scripts/enemies/bird_normal.gd" id="1_jh8jc"]
+[ext_resource type="Shape2D" uid="uid://d2kde771lyru8" path="res://assets/resources/bird_collider.tres" id="2_51csw"]
+
+[node name="BirdNormal" type="Area2D" unique_id=1371243934]
+script = ExtResource("1_jh8jc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=767231128]
+shape = ExtResource("2_51csw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=268136877]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0

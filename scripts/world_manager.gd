@@ -3,9 +3,21 @@ extends Node2D
 @export var tile_scene : PackedScene
 @export var camera : Camera2D
 @export var cactus_scene_list : Array[PackedScene]
+@export var bird_scene_list : Array[PackedScene]
 
 var tile_count := 0
 var tiles : Array[Node2D] = []
+
+func spawn_cactus(t_pos : Vector2):
+	var cactus := cactus_scene_list[0].instantiate()
+	cactus.position = t_pos 
+	add_child(cactus)
+
+func spawn_bird(t_pos:Vector2):
+	var bird := bird_scene_list[0].instantiate()
+	bird.position = t_pos + Vector2(Globals.screen_size.x / 32, -240)
+	add_child(bird)
+	
 
 func spawn_tile():
 	var tile := tile_scene.instantiate()
@@ -14,10 +26,9 @@ func spawn_tile():
 	add_child(tile)
 	tiles.push_back(tile)
 	if tile_count % 8 == 2:
-		var cactus := cactus_scene_list[0].instantiate()
-		cactus.position = tile.position
-		add_child(cactus)
-	
+		spawn_cactus(tile.position)
+	if tile_count % 8 == 5:
+		spawn_bird(tile.position)
 	
 func _ready(): 
 	for i in range(18):
