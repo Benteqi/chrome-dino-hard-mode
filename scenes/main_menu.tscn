@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c1efkcw3mxyh7"]
+
+[ext_resource type="Theme" uid="uid://c5snolpnxc6u2" path="res://assets/resources/main_theme.tres" id="1_ekxnf"]
+[ext_resource type="Texture2D" uid="uid://b04dhklh626qy" path="res://assets/sprites/dino_0.tres" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://bmg4gpflktcsf" path="res://scripts/main_menu.gd" id="2_bqqt6"]
+
+[node name="Main" type="Control" unique_id=511965150]
+layout_mode = 3
+anchors_preset = 0
+theme = ExtResource("1_ekxnf")
+script = ExtResource("2_bqqt6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=56659777]
+position = Vector2(960, 192)
+scale = Vector2(8, 8)
+texture = ExtResource("1_l6cm7")
+
+[node name="Play" type="Button" parent="." unique_id=2114809755]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 500.0
+offset_right = 1360.0
+offset_bottom = 660.0
+text = "PLAY"
+
+[node name="Settings" type="Button" parent="." unique_id=1587880961]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 700.0
+offset_right = 1360.0
+offset_bottom = 860.0
+text = "SETTINGS"
