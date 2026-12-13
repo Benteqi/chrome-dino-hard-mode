@@ -10,8 +10,13 @@
 [ext_resource type="Theme" uid="uid://c5snolpnxc6u2" path="res://assets/resources/main_theme.tres" id="8_gee14"]
 [ext_resource type="Script" uid="uid://dtj2st308xnlo" path="res://scripts/heart_manager.gd" id="9_0tnpc"]
 [ext_resource type="Script" uid="uid://c6orprxah7pcd" path="res://scripts/speed_display.gd" id="9_vtaks"]
+[ext_resource type="Script" uid="uid://85s8te2d8tdy" path="res://scripts/death_screen.gd" id="11_kvpfn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_gee14"]
+font_size = 48
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kvpfn"]
 font_size = 48
 font_color = Color(0, 0, 0, 1)
 
@@ -56,3 +61,44 @@ script = ExtResource("9_vtaks")
 
 [node name="HeartManager" type="Node2D" parent="." unique_id=585889892]
 script = ExtResource("9_0tnpc")
+
+[node name="DeathScreen" type="Control" parent="." unique_id=857743784]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 640.0
+offset_top = 390.0
+offset_right = 1280.0
+offset_bottom = 690.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("8_gee14")
+script = ExtResource("11_kvpfn")
+
+[node name="Highscore" type="Label" parent="DeathScreen" unique_id=1918978387]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 68.0
+theme = ExtResource("8_gee14")
+label_settings = SubResource("LabelSettings_kvpfn")
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="DeathScreen" unique_id=249823755]
+layout_mode = 0
+offset_top = 68.0
+offset_right = 640.0
+offset_bottom = 136.0
+theme = ExtResource("8_gee14")
+label_settings = SubResource("LabelSettings_kvpfn")
+horizontal_alignment = 1
+
+[node name="Menu" type="Button" parent="DeathScreen" unique_id=303973963]
+layout_mode = 0
+offset_top = 140.0
+offset_right = 633.0
+offset_bottom = 274.0
+text = "Quit to menu
+"

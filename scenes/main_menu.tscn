@@ -24,6 +24,7 @@ offset_bottom = 660.0
 text = "PLAY"
 
 [node name="Settings" type="Button" parent="." unique_id=1587880961]
+visible = false
 layout_mode = 0
 offset_left = 560.0
 offset_top = 700.0
