@@ -12,7 +12,7 @@ var tile_count := 0
 var tiles : Array[Node2D] = []
 
 func spawn_cactus(t_pos : Vector2):
-	var cactus := cactus_scene_list[1].instantiate()
+	var cactus := cactus_scene_list[randi_range(0,1)].instantiate()
 	cactus.position = t_pos 
 	add_child(cactus)
 
@@ -20,7 +20,10 @@ func spawn_bird(t_pos:Vector2):
 	var bird := bird_scene_list[0].instantiate()
 	bird.position = t_pos + Vector2(Globals.screen_size.x / 32, -240)
 	add_child(bird)
-	
+
+var next_mod_cactus = 2
+var next_mod_bird = 5
+
 
 func spawn_tile():
 	var tile := tile_scene.instantiate()
@@ -30,8 +33,10 @@ func spawn_tile():
 	tiles.push_back(tile)
 	if tile_count % 8 == 2 && tile_count > 8:
 		spawn_cactus(tile.position)
+		next_mod_cactus = randi_range(2, 4)
 	if tile_count % 8 == 5:
 		spawn_bird(tile.position)
+		next_mod_bird = randi_range(5,6)
 	
 func _ready(): 
 	for i in range(18):
