@@ -7,6 +7,7 @@ friction = 0.0
 size = Vector2(120, 400)
 
 [node name="StaticBody2D" type="StaticBody2D" unique_id=1725810831]
+collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_uiyn6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=567480733]

@@ -4,6 +4,7 @@
 [ext_resource type="Shape2D" uid="uid://d2kde771lyru8" path="res://assets/resources/bird_collider.tres" id="2_51csw"]
 
 [node name="BirdNormal" type="Area2D" unique_id=1371243934]
+collision_layer = 8
 script = ExtResource("1_jh8jc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=767231128]

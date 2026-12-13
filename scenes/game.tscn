@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cts8tsv8t6pxr" path="res://scenes/tile.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://c0ijf34jjjltx" path="res://scenes/enemies/cactus_normal.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://b4nwdh8x2n8el" path="res://scenes/enemies/bird_normal.tscn" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://q3mx6ssikq0y" path="res://scenes/enemies/cactus_spring.tscn" id="6_u5sy4"]
 
 [node name="Node2D" type="Node2D" unique_id=968316157]
 
@@ -33,5 +34,5 @@ position = Vector2(0, 680)
 script = ExtResource("3_lnu2h")
 tile_scene = ExtResource("4_lbhrr")
 camera = NodePath("../Camera2D")
-cactus_scene_list = Array[PackedScene]([ExtResource("5_iywne")])
+cactus_scene_list = Array[PackedScene]([ExtResource("5_iywne"), ExtResource("6_u5sy4")])
 bird_scene_list = Array[PackedScene]([ExtResource("6_p57ef")])
