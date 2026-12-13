@@ -1,26 +1,62 @@
 [gd_scene format=3 uid="uid://bvl8sast484tg"]
 
 [ext_resource type="Script" uid="uid://bs3r24qhfh8vk" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://b04dhklh626qy" path="res://assets/sprites/dino_0.tres" id="2_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://hjoxvhx0y60s" path="res://assets/sprites/dino_ducking_0.tres" id="2_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://drq57txyj5ki1" path="res://assets/sprites/dino_1.tres" id="3_dqkch"]
+[ext_resource type="Texture2D" uid="uid://cr8gombl5grrc" path="res://assets/sprites/dino_ducking_1.tres" id="3_tuyoq"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_etcwx"]
-size = Vector2(64, 64)
+[sub_resource type="SpriteFrames" id="SpriteFrames_etcwx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qlg0r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tuyoq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fjrip"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qhqgy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dqkch")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Player" type="CharacterBody2D" unique_id=910164223]
 collision_mask = 15
 script = ExtResource("1_3vyb7")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1304191337]
-position = Vector2(0, 0.5)
-shape = SubResource("RectangleShape2D_etcwx")
+[node name="SpriteDucking" type="AnimatedSprite2D" parent="." unique_id=1437898367]
+visible = false
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_etcwx")
+autoplay = "default"
+frame_progress = 0.31014383
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1411100730]
-custom_minimum_size = Vector2(32, 32)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -32.0
-offset_top = -32.0
-offset_right = 32.0
-offset_bottom = 32.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ColliderDucking" type="CollisionPolygon2D" parent="." unique_id=493129921]
+visible = false
+scale = Vector2(2, 2)
+polygon = PackedVector2Array(11, 4, 12, -1, 13, -2, 30, -2, 31, -1, 31, 7, 30, 8, 18, 9, 14, 9, 17, 12, 17, 14, 12, 19, 11, 19, 9, 16, 6, 16, 6, 19, 4, 24, 6, 27, 6, 32, -10, 32, -10, 22, -9, 16, -13, 11, -18, 11, -26, 6, -28, 0, -27, 0, -25, 2, -22, 4, -14, 5, -10, 5, 6, 5)
+
+[node name="SpriteNormal" type="AnimatedSprite2D" parent="." unique_id=609338096]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_fjrip")
+autoplay = "default"
+
+[node name="ColliderNormal" type="CollisionPolygon2D" parent="." unique_id=1083563681]
+scale = Vector2(2, 2)
+polygon = PackedVector2Array(9, 1, 9, -9, 10, -10, 27, -10, 28, -9, 28, -1, 27, 0, 15, 0, 15, 4, 13, 6, 13, 9, 17, 12, 17, 14, 12, 19, 11, 19, 9, 16, 6, 16, 6, 19, 4, 24, 6, 27, 6, 32, -10, 32, -10, 22, -9, 16, -13, 11, -18, 11, -26, 6, -28, 0, -27, 0, -25, 2, -22, 4, -14, 5, -10, 5, 6, 5)
